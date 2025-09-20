@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>assignment#2-js</title>
+</head>
+<body style="background-color: rgb(240, 240, 240);">
+    <style>
+        input[type=text]{
+            width: 200px;
+            padding:5px 5px;
+            border-radius: 5px;
+            border:1px solid gray;
+        }
+
+        input[type=text]:focus{
+            border:5px solid lightskyblue;
+        }
+
+        h1{
+            text-align:center;
+        }
+        p{
+            margin: 0px 350px;
+            text-align: center;
+        }
+
+        h3{
+            margin-left:340px;
+            margin-top:50px;
+        }
+
+        label[for=fname]{
+            margin: 10px 0px 10px 340px;
+        }
+
+        input[name=fname]{
+            margin: 10px 0px 10px 340px;
+        }
+
+        label[for=lname]{
+            margin: 10px 0px 10px 155px;
+        }
+
+        input[name=lname]{
+            margin: 10px 0px 10px 20px;
+        }
+
+        label[for=uname]{
+            margin: 10px 0px 10px 340px;
+        }
+
+        input[name=uname]{
+            width:435px;
+            margin: 10px 0px 10px 340px;
+        }
+
+        label[for=email]{
+            margin: 10px 0px 10px 340px;
+        }
+
+        input[name=email]{
+            width:435px;
+            margin: 10px 0px 10px 340px;
+        }
+
+        label[for=address]{
+            margin: 10px 0px 10px 340px;
+        }
+
+        input[name=address]{
+            width:435px;
+            margin: 10px 0px 10px 340px;
+        }
+
+        label[for=address2]{
+            margin: 10px 0px 10px 340px;
+        }
+
+        input[name=address2]{
+            width:435px;
+            margin: 10px 0px 10px 340px;
+        }
+
+        label[for=country]{
+            margin: 10px 0px 10px 340px;
+        }
+
+        label[for=state]{
+            margin: 10px 0px 10px 100px;
+        }
+
+        select{
+            width:150px;
+            border-radius: 5px;
+        }
+
+        select[name=country]{
+            margin-left: 340px;
+        }
+
+        select[name=state]{
+            margin-left: 15px;
+        }
+
+        label[for=zip]{
+            margin: 10px 0px 10px 125px;
+        }
+
+        input[name=zip]{
+            width:100px;
+            margin-left: 13px;
+        }
+
+        fieldset{
+            margin-left: 340px;
+            width:420px;
+        }
+
+        input[type=radio]{
+            margin-left: 340px;
+        }
+
+        label[for=cname]{
+            margin: 10px 0px 10px 340px;
+        }
+
+        input[name=cname]{
+            margin-left: 340px;
+            margin-bottom:20px;
+        }
+
+        label[for=cnumber]{
+            margin: 10px 0px 10px 130px;
+        }
+
+        input[name=cnumber]{
+            margin-left: 20px;
+            margin-bottom:20px;
+        }
+
+        label[for=edate]{
+            margin: 10px 0px 10px 340px;
+        }
+
+        input[type=date]{
+            border-radius: 5px;
+            width:210px;
+            margin-left: 340px;
+        }
+
+        label[for=cvv]{
+            margin: 10px 0px 10px 160px;
+        }
+
+        input[name=cvv]{
+            margin-left: 18px;
+            margin-bottom: 20px;
+        }
+
+        label[for=content]{
+            margin-left: 340px;
+        }
+
+        textarea{
+            margin-left: 340px;
+            margin-bottom: 20px;
+        }
+
+        input[type=submit]{
+            width:445px;
+            border:1px solid rgb(66, 66, 249);
+            border-radius: 5px;
+            margin-left: 340px;
+            height:50px;
+            background-color: rgb(66, 66, 249);
+            font-size: 20px;
+            color: white;
+        }
+
+    </style>
+    
+    <h1>Checkout form</h1>
+    
+    <p>Below is an example form built entirely with Bootstrap’s form controls. Each required form group has a validation state that can be triggered by attempting to submit the form without completing it.</p>
+    
+    <h3>Billing address</h3>
+
+    <form name="form1" action="form2_ok.php" onsubmit="return validateForm()" method="post">
+        <label for="fname">First name</label>
+        <label for="lname">Last name</label><br>
+
+        <input type="text" id="fname" name="fname" required>
+        <input type="text" id="lname" name="lname" required><br>
+        
+        <label for="uname">User name</label><br>
+        <input type="text" id="uname" name="uname" placeholder="Username" required><br>
+
+        <label for="email">Email </label><label style="color:gray">(Optional)</label><br>
+        <input type="text" id="email" name="email" placeholder="you@example.com"><br>
+
+        <label for="address">Address</label><br>
+        <input type="text" id="address" name="address" placeholder="1234 Main St" required><br>
+
+        <label for="address2">Address 2 </label><label style="color:gray">(Optional)</label><br>
+        <input type="text" id="address" name="address2" placeholder="Apartment or suite"><br>
+        
+        <label for="country">Country:</label>
+        <label for="state">State:</label>
+        <label for="zip">Zip</label><br>
+
+        <select name="country">
+            <option value="1" selected>Choose...</option>
+            <option value="2">United States</option>
+        </select>
+        
+        <select name="state">
+            <option value="1" selected>Choose...</option>
+            <option value="2">Califonia</option>
+        </select>
+        
+        <input type="text" id="zip" name="zip" required><br>
+        
+        <fieldset>
+            <legend>Checklist</legend>
+            <input type="checkbox" id="check1" name="check1">Shipping address is the same as my billing address<br>
+            <input type="checkbox" id="check2" name="check2">Save this information for next time
+        </fieldset>
+
+        <h3>Payment</h3>
+        <input type="radio" id="payment1" name="payment1" value="C" checked>Credit card<br>
+        <input type="radio" id="payment2" name="payment2" value="D">Debit card<br>
+        <input type="radio" id="payment3" name="payment3" value="P">PayPal<br>
+        <br>
+
+        <label for="cname">Name on card</label>
+        <label for="cnumber">Credit card number</label><br>
+
+        <input type="text" id="cname" name="cname" required>       
+        
+        <input type="text" id="cnumber" name="cnumber" required><br>
+
+        <label for="edate">Expiration</label>
+        <label for="cvv">CVV</label><br>
+
+        <input type="date" id="edate" name="edate" required>
+        
+        <input type="text" id="cvv" name="cvv" required><br>
+
+        <label for="content">NOTE:</label><br>
+        <textarea name="content"></textarea><br>
+
+        <input type="submit" value="Continue to checkout">
+
+    </form>
+
+    <script>
+        function validateForm() {
+            var fname = document.form1.fname;
+            if(fname.value == ""){
+                alert("Please enter your first name.");
+                fname.focus();
+                return false;
+            }
+
+            var lname = document.form1.lname;
+            if(lname.value == ""){
+                alert("Please enter your last name.");
+                lname.focus();
+                return false;
+            }
+
+            var uname = document.form1.uname;
+            if(uname.value == ""){
+                alert("Please enter username.");
+                uname.focus();
+                return false;
+            }
+
+            if(uname.length < 2){
+                alert("Please enter more than two word.");
+                uname.focus();
+                return false;
+            }
+
+            var email = document.form1.email;
+            if(email.value == ""){
+                alert("Please enter your email.");
+                email.focus();
+                return false;
+            }
+
+            var address = document.form1.address;
+            if(address.value == ""){
+                alert("Please enter your address.");
+                address.focus();
+                return false;
+            }
+        }
+    </script>
+
+</body>
+</html>
